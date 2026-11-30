@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { METHOD_TYPES, POLYGON_AMOY_CHAIN_ID, SEPOLIA_CHAIN_ID, TRANSACTION_ENVELOPE_TYPES } from "@toruslabs/ethereum-controllers";
-import { TextField } from "@toruslabs/vue-components/TextField";
+import Torus from "@toruslabs/torus-embed";
 import {
   BrowserProvider,
   Contract,
@@ -14,12 +14,10 @@ import {
   verifyMessage,
 } from "ethers";
 import { ref, watch } from "vue";
-import Torus from '@toruslabs/torus-embed';
 
-import { getV4TypedData } from "./data";
-
-import Constants from "./constants";
 import Button from "../Button";
+import Constants from "./constants";
+import { getV4TypedData } from "./data";
 
 // const currentUrl = new URL(window.location.href);
 // const forwarderOrigin = currentUrl.hostname === "localhost" ? "http://localhost:9010" : undefined;
@@ -382,7 +380,7 @@ const mintNft = async () => {
   if (!nftsContract) return;
   try {
     uiConsole("Mint initiated");
-    const receipt = await nftsContract.mintNFTs(mintAmount.value, {
+    const receipt = await nftsContract.getFunction("mintNFTs")(mintAmount.value, {
       from: props.account,
     });
     nftMinted.value = true;
@@ -397,7 +395,7 @@ const approveNftToken = async () => {
   if (!nftsContract) return;
   try {
     uiConsole("Approve initiated");
-    let result = await nftsContract.approve("0x9bc5baF874d2DA8D216aE9f137804184EE5AfEF4", approveNftTokenAmount.value, {
+    let result = await nftsContract.getFunction("approve")("0x9bc5baF874d2DA8D216aE9f137804184EE5AfEF4", approveNftTokenAmount.value, {
       from: props.account,
     });
     result = await result.wait();
@@ -412,9 +410,14 @@ const transferNftFrom = async () => {
   if (!nftsContract) return;
   try {
     uiConsole("Transfer From initiated");
-    let result = await nftsContract.transferFrom(props.account, "0x2f318C334780961FB129D2a6c30D0763d9a5C970", transferNftTokenAmount.value, {
-      from: props.account,
-    });
+    let result = await nftsContract.getFunction("transferFrom")(
+      props.account,
+      "0x2f318C334780961FB129D2a6c30D0763d9a5C970",
+      transferNftTokenAmount.value,
+      {
+        from: props.account,
+      }
+    );
     result = await result.wait();
     uiConsole("Success", { result });
   } catch (error) {
@@ -456,7 +459,7 @@ const erc1155BatchMint = async () => {
     const batchMintTokenAmounts = erc1155BatchMintTokenAmounts.value.split(",").map(Number);
 
     const params = [props.account, batchMintTokenIds, batchMintTokenAmounts, "0x"];
-    const result = await erc1155Contract.mintBatch(...params);
+    const result = await erc1155Contract.getFunction("mintBatch")(...params);
     uiConsole("Success", { result });
     erc1155Minted.value = true;
   } catch (error) {
@@ -474,7 +477,7 @@ const erc1155BatchTransfer = async () => {
     const batchTransferTokenAmounts = erc1155BatchTransferTokenAmounts.value.split(",").map(Number);
 
     const params = [props.account, "0x2f318C334780961FB129D2a6c30D0763d9a5C970", batchTransferTokenIds, batchTransferTokenAmounts, "0x"];
-    const result = await erc1155Contract.safeBatchTransferFrom(...params);
+    const result = await erc1155Contract.getFunction("safeBatchTransferFrom")(...params);
 
     uiConsole("Success", { result });
   } catch (error) {
@@ -486,7 +489,7 @@ const setApprovalForAllERC1155Button = async () => {
   if (!erc1155Contract) return;
   uiConsole("Set Approval For All initiated");
   try {
-    let result = await erc1155Contract.setApprovalForAll("0x9bc5baF874d2DA8D216aE9f137804184EE5AfEF4", true, {
+    let result = await erc1155Contract.getFunction("setApprovalForAll")("0x9bc5baF874d2DA8D216aE9f137804184EE5AfEF4", true, {
       from: props.account,
     });
     result = await result.wait();
@@ -512,7 +515,7 @@ const uiConsole = (...args: unknown[]): void => {
 };
 
 const deployPiggyContract = async () => {
-  console.log('>>> trigger deploy')
+  console.log(">>> trigger deploy");
   try {
     uiConsole("Deploying piggy contract");
     if (piggybankFactory) {
@@ -536,7 +539,7 @@ const depositPiggyContract = async () => {
   try {
     uiConsole("Initiating piggy contract deposit");
     if (piggybankContract) {
-      const result = await piggybankContract.deposit({
+      const result = await piggybankContract.getFunction("deposit")({
         from: props.account,
         value: parseEther("0.01"),
       });
@@ -554,7 +557,7 @@ const withdrawPiggyContract = async () => {
   try {
     uiConsole("Initiating withdraw piggy contract");
     if (piggybankContract) {
-      const result = await piggybankContract.withdraw(parseEther("0.001"), {
+      const result = await piggybankContract.getFunction("withdraw")(parseEther("0.001"), {
         from: props.account,
       });
       console.log(result);
@@ -617,7 +620,7 @@ const transferTokens = async () => {
   try {
     uiConsole("Initiating transfer token");
     if (hstContract) {
-      const result = await hstContract.transfer(
+      const result = await hstContract.getFunction("transfer")(
         "0x2f318C334780961FB129D2a6c30D0763d9a5C970",
         decimalUnitsInput.value.toString() === "0" ? 1 : `${1.5 * 10 ** decimalUnitsInput.value}`,
         {
@@ -638,7 +641,7 @@ const approveTokens = async () => {
   try {
     uiConsole("Initiating approve token");
     if (hstContract) {
-      const result = await hstContract.approve(approveTokensToInput.value, `${7 * 10 ** decimalUnitsInput.value}`, {
+      const result = await hstContract.getFunction("approve")(approveTokensToInput.value, `${7 * 10 ** decimalUnitsInput.value}`, {
         from: props.account,
         gasLimit: 60000,
         gasPrice: "20000000000",

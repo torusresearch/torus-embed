@@ -1,10 +1,11 @@
-<!DOCTYPE html>
+<!doctype html>
 <head>
   <title>Torus Embed Test</title>
 </head>
 <body>
-  <script src="../dist/torus.umd.min.js"></script>
-  <script>
-    console.log(new Torus.default());
+  <!-- Serve with `npx vp dev` so Vite resolves `@web3auth/ws-embed`. -->
+  <script type="module">
+    import Torus from "../dist/lib.esm/index.js";
+    console.log(new Torus());
   </script>
 </body>
