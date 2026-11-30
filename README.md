@@ -68,34 +68,14 @@ Please refer to docs for API Reference available [here](https://docs.tor.us/wall
 
 ### Bundling
 
-This module is distributed in 3 formats
+This module is distributed in 2 formats
 
 - `esm` build `dist/lib.esm/index.js`
 - `commonjs` build `dist/lib.cjs/index.js`
-- `umd` build `dist/torus.umd.min.js`, minified, with `@web3auth/ws-embed` bundled. It exposes the `Torus` global.
 
 All builds target ES2020. None of them are polyfilled with core-js.
 It is up to the user to polyfill based on the browserslist they target.
 
-### Directly in Browser
-
-CDNs serve the `umd` build.
-
-jsdelivr
-
-```js
-<script src="https://cdn.jsdelivr.net/npm/@toruslabs/torus-embed"></script>
-```
-
-unpkg
-
-```js
-<script src="https://unpkg.com/@toruslabs/torus-embed"></script>
-```
-
-```js
-const torus = new Torus.default();
-```
 
 ### Tips for NUXT
 
