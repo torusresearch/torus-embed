@@ -62,6 +62,9 @@ jobs:
       - name: Check demo source
         working-directory: examples/demo-app
         run: npm run check
+      - name: Check demo TypeScript
+        working-directory: examples/demo-app
+        run: npm run typecheck
       - name: Build demo
         working-directory: examples/demo-app
         run: npm run build

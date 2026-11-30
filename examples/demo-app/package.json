@@ -9,7 +9,8 @@
     "preview": "vp preview",
     "lint": "vp lint && node scripts/lint-vue-templates.mjs",
     "check": "vp check && node scripts/lint-vue-templates.mjs",
-    "fix": "vp check --fix"
+    "fix": "vp check --fix",
+    "typecheck": "vue-tsc --noEmit"
   },
   "dependencies": {
     "@toruslabs/base-controllers": "^9.15.0",
@@ -24,14 +25,16 @@
     "@tailwindcss/vite": "^4.3.5",
     "@toruslabs/config": "^5.0.0",
     "@toruslabs/oxlint-config-vue": "^1.0.0",
-    "@toruslabs/torus-scripts": "9.0.2",
+    "@toruslabs/torus-scripts": "^9.0.2",
     "@vitejs/plugin-vue": "^6.0.11",
     "buffer": "^6.0.3",
+    "eslint": "^10.16.0",
     "oxlint-plugin-vize": "^0.608.0",
     "oxlint-tailwindcss": "^1.17.2",
     "process": "^0.11.10",
-    "typescript": "^7.0.2",
-    "vite-plus": "1.8.0"
+    "typescript": "^6.0.3",
+    "vite-plus": "1.8.0",
+    "vue-tsc": "^3.3.14"
   },
   "engines": {
     "node": ">=24.22.0",

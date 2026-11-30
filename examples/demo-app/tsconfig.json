@@ -2,6 +2,9 @@
   "extends": "@toruslabs/config/tsconfig.base.json",
   "compilerOptions": {
     "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "module": "esnext",
+    "target": "esnext",
+    "moduleResolution": "bundler",
     "types": ["vite-plus/client"],
     "noEmit": true
   },
