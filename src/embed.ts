@@ -18,11 +18,11 @@ class Torus extends Web3Auth {
     params: Partial<Omit<WsEmbedParams, "walletUrls" | "confirmationStrategy" | "accountAbstractionConfig" | "enableKeyExport" | "loginMode">> = {}
   ) {
     await super.init({
+      ...params,
       chainId: "0x1",
       chains: [],
       confirmationStrategy: "default",
       loginMode: "embed",
-      ...params,
     });
   }
 
