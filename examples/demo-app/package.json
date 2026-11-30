@@ -29,7 +29,7 @@
     "@vitejs/plugin-vue": "^6.0.11",
     "buffer": "^6.0.3",
     "eslint": "^10.16.0",
-    "oxlint-plugin-vize": "^0.807.0",
+    "oxlint-plugin-vize": "^0.608.0",
     "oxlint-tailwindcss": "^1.17.2",
     "process": "^0.11.10",
     "typescript": "^6.0.3",

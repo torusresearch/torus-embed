@@ -76,7 +76,6 @@ This module is distributed in 2 formats
 All builds target ES2020. None of them are polyfilled with core-js.
 It is up to the user to polyfill based on the browserslist they target.
 
-
 ### Tips for NUXT
 
 This is a plugin that works [only on the client side](https://nuxtjs.org/guide/plugins/#client-side-only). So please register it as a ssr-free plugin.
