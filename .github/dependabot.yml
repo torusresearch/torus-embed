@@ -8,6 +8,9 @@ updates:
     cooldown:
       default-days: 3
     open-pull-requests-limit: 10
+    commit-message:
+      prefix: "chore(deps)"
+      prefix-development: "chore(deps-dev)"
   - package-ecosystem: npm
     directory: /examples/demo-app
     schedule:
@@ -15,6 +18,9 @@ updates:
     cooldown:
       default-days: 3
     open-pull-requests-limit: 10
+    commit-message:
+      prefix: "chore(deps)"
+      prefix-development: "chore(deps-dev)"
   - package-ecosystem: github-actions
     directory: /
     schedule:
