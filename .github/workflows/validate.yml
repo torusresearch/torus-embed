@@ -100,6 +100,12 @@ jobs:
             exit 0
           fi
 
+          # Bumps confined to examples/ only change the private demo app, which
+          # is not published, so they never release the library either.
+          if [[ "${HEAD_REF}" == dependabot/* ]] && ! git diff --name-only "origin/${BASE_REF}...HEAD" | grep -qv '^examples/'; then
+            exit 0
+          fi
+
           if npm exec -- changeset status --since="origin/${BASE_REF}"; then
             exit 0
           fi
