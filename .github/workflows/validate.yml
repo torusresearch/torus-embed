@@ -233,7 +233,7 @@ jobs:
       - name: Sync demo to S3
         run: aws s3 sync ./examples/demo-app/dist s3://demo-eth.tor.us --region us-east-1 --no-progress
       - name: Invalidate CloudFront
-        uses: chaitanyapotti/cloudfront-update-distribution@b120c0220453e292a43e5563f008f8e9e52858d6 # v5
+        uses: chaitanyapotti/cloudfront-update-distribution@a124923d2895c64e694ed27927d6cb75e2b13820 # v6
         with:
           cloudfront-distribution-id: ${{ secrets.AWS_CLOUDFRONT_DISTRIBUTION_ID }}
           cloudfront-invalidation-required: true
