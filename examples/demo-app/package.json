@@ -24,7 +24,7 @@
     "@lavamoat/harden": "^0.9.0",
     "@tailwindcss/vite": "^4.3.5",
     "@toruslabs/config": "^5.0.0",
-    "@toruslabs/oxlint-config-vue": "^1.0.0",
+    "@toruslabs/oxlint-config-vue": "^1.0.1",
     "@toruslabs/torus-scripts": "^9.0.2",
     "@vitejs/plugin-vue": "^6.0.11",
     "buffer": "^6.0.3",
