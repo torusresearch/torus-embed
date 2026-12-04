@@ -26,7 +26,7 @@
     "@toruslabs/config": "^5.0.0",
     "@toruslabs/oxlint-config-vue": "^1.0.0",
     "@toruslabs/torus-scripts": "^9.0.2",
-    "@vitejs/plugin-vue": "^6.0.11",
+    "@vitejs/plugin-vue": "^6.1.0",
     "buffer": "^6.0.3",
     "eslint": "^10.16.0",
     "oxlint-plugin-vize": "^0.608.0",
