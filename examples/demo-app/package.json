@@ -13,7 +13,7 @@
     "typecheck": "vue-tsc --noEmit"
   },
   "dependencies": {
-    "@toruslabs/base-controllers": "^10.0.0",
+    "@toruslabs/base-controllers": "^11.0.1",
     "@toruslabs/ethereum-controllers": "^10.0.0",
     "@toruslabs/torus-embed": "file:../../",
     "@toruslabs/vue-components": "^10.0.0",
