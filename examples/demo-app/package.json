@@ -33,7 +33,7 @@
     "oxlint-tailwindcss": "^1.17.2",
     "process": "^0.11.10",
     "typescript": "^6.0.3",
-    "vite-plus": "1.8.0",
+    "vite-plus": "1.9.0",
     "vue-tsc": "^3.3.14"
   },
   "engines": {
